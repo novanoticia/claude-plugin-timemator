@@ -18,7 +18,8 @@ GUIA = RAIZ / 'skills/timemator/references/setup-guide.md'
 FUENTES = (SKILL, COMANDO, LECTURA, GUIA)
 I18N = RAIZ / 'skills/timemator/references/i18n'
 IDIOMAS = ('en', 'fr')
-INTACTOS = ('`SKILL.md`', '`/timemator`', '`start`', '`stop`', '`today`', '`Tracking`', '`Start Timer`', '`Pause Timer`')
+INTACTOS = ('`SKILL.md`', '`/timemator`', '`start`', '`stop`', '`today`', '`Tracking`', '`Start Timer`', '`Pause Timer`',
+            '`New Time Entry`', '`Create`')
 DATOS = 'Library/Group Containers/UZ3GNZNN2A.com.catforce.timemator.group/widgetData'
 
 
@@ -82,6 +83,17 @@ class TestIdiomas(unittest.TestCase):
         for ruta in (SKILL, COMANDO):
             marcas = re.findall(r'^<!-- i18n:(inicio|fin) -->$', leer(ruta), re.M)
             self.assertEqual(marcas, ['inicio', 'fin'])
+
+
+class TestEntradaManual(unittest.TestCase):
+    def test_no_se_automatiza_con_menus_ni_atajos(self):
+        # Timemator no tiene esa acción en los menús y Cmd+N crea una tarea.
+        for ruta in (SKILL, COMANDO):
+            bloques = ''.join(re.findall(r'```applescript\n(.*?)```', leer(ruta), re.S))
+            with self.subTest(ruta.name):
+                self.assertNotIn('New Time Entry', bloques)
+                self.assertNotIn('keystroke "n" using {command down}', bloques)
+                self.assertIn('`New Time Entry`', leer(ruta))
 
 
 class TestLectura(unittest.TestCase):

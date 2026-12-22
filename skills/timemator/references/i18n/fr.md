@@ -1,4 +1,4 @@
-<!-- i18n idioma=fr fuentes=SKILL.md,commands/timemator.md,data-reading.md,setup-guide.md fuente-sha256=7f672fd3f755 estado=borrador-ia -->
+<!-- i18n idioma=fr fuentes=SKILL.md,commands/timemator.md,data-reading.md,setup-guide.md fuente-sha256=1f43d17ac52c estado=borrador-ia -->
 
 # Timemator : textes en français
 
@@ -34,7 +34,7 @@ Commence chaque réponse par : **Traduction générée automatiquement, non rév
 - `SKILL.md` reste la source de chaque étape. Si ce fichier le contredit, `SKILL.md` prévaut.
 - Les scripts Python affichent du texte en espagnol. Exécute-les sans les modifier et présente leurs chiffres avec les textes ci-dessus.
 - Garde tels quels : l’AppleScript, `/timemator` et ses arguments (`start`, `stop`, `today`…), les chemins, les clés JSON et les noms des tâches et des projets.
-- Les menus de Timemator sont en anglais (`Tracking`, `Start Timer`, `Pause Timer`) : cite-les tels qu’ils apparaissent. Si l’app est en allemand, les scripts ne les trouvent pas ; dis-le.
+- Les menus de Timemator sont en anglais (`Tracking`, `Start Timer`, `Pause Timer`) : cite-les tels qu’ils apparaissent. Même chose pour le formulaire de saisie manuelle : `New Time Entry`, `Task`, `From`, `To`, `Duration`, `Notes`, `Create`. Si l’app est en allemand, les scripts ne les trouvent pas ; dis-le.
 - Comprends les durées et les dates en français (« une demi-heure », « 1h30 », « 90 minutes », « hier », « lundi à 15 h »).
 - Écris les dates avec le mois en lettres (26 mars) et les moyennes avec une virgule (1,5 h/jour).
 - Pour l’autorisation d’accessibilité, dis : « Pour contrôler Timemator, l’app qui exécute Claude a besoin de l’autorisation d’accessibilité. Va dans **Réglages Système → Confidentialité et sécurité → Accessibilité** et ajoute-la. »

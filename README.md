@@ -17,7 +17,7 @@ Controla Timemator desde Claude usando lenguaje natural o el comando `/timemator
 
 - **Iniciar y parar timers** para cualquier proyecto
 - **Consultar tiempo trabajado** hoy o esta semana
-- **Crear entradas manuales** ("registra 2h de diseño de ayer")
+- **Preparar entradas manuales** ("registra 2h de diseño de ayer"): calcula los datos y te guía por el formulario de Timemator
 - **Generar reportes** por proyecto y período
 
 ## Instalación
@@ -93,7 +93,7 @@ Para controlar los timers, macOS necesita que autorices el acceso de asistencia:
 /timemator today                 → resumen del día
 /timemator week                  → resumen semanal
 /timemator report 14             → reporte de los últimos 14 días
-/timemator add 2h Diseño ayer    → entrada manual
+/timemator add 2h Diseño ayer    → prepara una entrada manual
 ```
 
 También puedes hablar en lenguaje natural:
@@ -142,7 +142,7 @@ timemator/
 ## Limitaciones conocidas
 
 - El control de timer requiere que Timemator esté abierto (se abre automáticamente si no lo está)
-- La creación de entradas manuales depende del idioma del sistema operativo para los menús
+- Las entradas manuales no se crean solas: Timemator solo las ofrece en el botón **+** de su ventana, así que el plugin te da los datos y tú las guardas
 - La lectura de datos puede requerir ajustes si Timemator cambia su formato interno
 
 ## Desarrollo

@@ -193,22 +193,15 @@ today_entries = [e for e in entries if e.get('Date', '').startswith(str(today))]
 
 ### 4. Crear entrada manual
 
-Para añadir tiempo pasado, usa el menú de Timemator o el diálogo de nueva entrada:
+Timemator no ofrece esta acción en sus menús: solo está en el botón **+** (`New Time Entry`), arriba a la
+derecha de la ventana. No la automatices ni uses Cmd+N, que crea una tarea. Prepara los datos y guía al usuario:
 
-```applescript
-tell application "Timemator" to activate
-delay 0.5
-tell application "System Events"
-    tell process "Timemator"
-        -- Abrir diálogo de nueva entrada manual
-        try
-            click menu item "New Time Entry..." of menu "File" of menu bar 1
-        on error
-            keystroke "n" using {command down}
-        end try
-    end tell
-end tell
-```
+1. Interpreta duración, tarea y fecha. Calcula inicio y fin; si falta la tarea, el día o la hora de inicio, pregunta.
+2. Abre la ventana, sin necesidad de permisos: `tell application "Timemator" to activate`. Si no se ve, el usuario
+   puede abrirla con **Tracking → Show Tracking**.
+3. Indícale que pulse **+** y dale los valores exactos: `Task`, `From`, `To` y, si hay, `Notes`. `Duration` debe
+   coincidir con lo pedido. Se guarda con `Create`.
+4. No digas que la entrada está creada hasta que el usuario lo confirme.
 
 ## Flujo recomendado para cada acción
 
@@ -236,9 +229,7 @@ end tell
 3. Genera resumen con totales por proyecto, promedio diario, día más productivo
 
 ### /timemator add [duración] [proyecto] [fecha]
-1. Abre diálogo de nueva entrada manual
-2. Rellena los campos según los parámetros
-3. Confirma la creación
+Sigue el apartado «4. Crear entrada manual».
 
 ## Manejo de errores comunes
 
@@ -251,4 +242,4 @@ end tell
 
 Si el usuario no tiene permisos de accesibilidad configurados, la lectura de datos vía plist
 (estrategias que no requieren GUI) seguirá funcionando. Solo las acciones de control
-(start/stop/add) necesitan el permiso de accesibilidad.
+(start/stop) necesitan el permiso de accesibilidad.

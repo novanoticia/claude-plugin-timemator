@@ -1,4 +1,4 @@
-<!-- i18n idioma=en fuentes=SKILL.md,commands/timemator.md,data-reading.md,setup-guide.md fuente-sha256=7f672fd3f755 estado=borrador-ia -->
+<!-- i18n idioma=en fuentes=SKILL.md,commands/timemator.md,data-reading.md,setup-guide.md fuente-sha256=1f43d17ac52c estado=borrador-ia -->
 
 # Timemator: English texts
 
@@ -34,7 +34,7 @@ Open every reply with: **Translation machine-generated, not human-reviewed.**
 - `SKILL.md` stays the source for every step. If this file disagrees with it, `SKILL.md` prevails.
 - The Python scripts print Spanish text. Run them unchanged and present their figures with the texts above.
 - Keep as they are: AppleScript, `/timemator` and its arguments (`start`, `stop`, `today`…), paths, JSON keys, and the names of tasks and projects.
-- Timemator’s menus are in English (`Tracking`, `Start Timer`, `Pause Timer`): quote them as they appear. With the app in German, the scripts do not find them; say so.
+- Timemator’s menus are in English (`Tracking`, `Start Timer`, `Pause Timer`): quote them as they appear. The same goes for the manual entry form: `New Time Entry`, `Task`, `From`, `To`, `Duration`, `Notes`, `Create`. With the app in German, the scripts do not find them; say so.
 - Understand durations and dates in English (“half an hour”, “90 minutes”, “yesterday”, “Monday at 3 pm”). Ask when a date is ambiguous (`03/04`).
 - Write dates with the month in letters (26 March) and averages with a decimal point (1.5 h/day).
 - For the Accessibility permission, say: “To control Timemator, the app that runs Claude needs the Accessibility permission. Go to **System Settings → Privacy & Security → Accessibility** and add it.”
