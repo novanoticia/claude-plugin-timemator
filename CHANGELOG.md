@@ -1,6 +1,6 @@
 # Registro de cambios
 
-## Sin publicar
+## 0.2.0 — 2026-12-22
 
 ### Añadido
 
@@ -14,7 +14,6 @@
 ### Limitaciones
 
 - La exportación a CSV del skill no funciona con Timemator 3.3.1: el menú File no tiene `Export...`.
-
 - La salida de los scripts de Python sigue en español; el asistente la presenta en el idioma elegido.
 - Timemator 3.3.1 solo trae menús en inglés y alemán. Con la app en alemán, el control del timer no funciona.
 - No se han ejecutado escenarios de comportamiento con un modelo en inglés ni en francés.

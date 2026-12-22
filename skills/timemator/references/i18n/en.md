@@ -1,4 +1,4 @@
-<!-- i18n idioma=en fuentes=SKILL.md,commands/timemator.md,data-reading.md,setup-guide.md fuente-sha256=1f43d17ac52c estado=borrador-ia -->
+<!-- i18n idioma=en fuentes=SKILL.md,commands/timemator.md,data-reading.md,setup-guide.md fuente-sha256=053804c5b100 estado=borrador-ia -->
 
 # Timemator: English texts
 
