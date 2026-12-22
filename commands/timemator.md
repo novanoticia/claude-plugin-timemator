@@ -9,6 +9,10 @@ argument-hint: "[start|stop|status|today|week|report|add]"
 Cuando el usuario invoca `/timemator`, lee los argumentos que pasó y sigue el flujo correspondiente.
 Si no hay argumentos, muestra el menú de opciones.
 
+<!-- i18n:inicio -->
+Si la primera línea lleva `idioma=xx`, quítalo de los argumentos y aplica antes de nada el apartado «Idioma» del skill `timemator`. Sin esa marca, el idioma no cambia.
+<!-- i18n:fin -->
+
 ## Argumentos reconocidos
 
 - `start [proyecto]` — inicia timer, opcionalmente para un proyecto específico
@@ -169,23 +173,9 @@ end tell
 Interpreta el tiempo en formato natural: "2h", "1h30m", "90 minutos", "media hora".
 Interpreta la fecha: "ayer", "el lunes", "hoy a las 15:00", etc.
 
-Abre Timemator y usa el menú File → New Task... o Cmd+N:
-
-```applescript
-tell application "Timemator" to activate
-delay 0.5
-tell application "System Events"
-    tell process "Timemator"
-        click menu item "Show Tracking" of menu "Tracking" of menu bar 1
-        delay 0.6
-        keystroke "n" using {command down}
-        delay 0.5
-        -- Rellenar nombre de tarea, luego navegar con Tab a los campos de tiempo
-    end tell
-end tell
-```
-
-Confirma con los detalles de la entrada creada.
+Sigue el apartado «4. Crear entrada manual» del skill `timemator`: calcula inicio y fin, y guía al usuario por el
+formulario del botón **+** (`New Time Entry`). No uses Cmd+N, que crea una tarea, ni des la entrada por creada hasta
+que el usuario lo confirme.
 
 ## Manejo de errores
 

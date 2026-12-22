@@ -17,7 +17,7 @@ Controla Timemator desde Claude usando lenguaje natural o el comando `/timemator
 
 - **Iniciar y parar timers** para cualquier proyecto
 - **Consultar tiempo trabajado** hoy o esta semana
-- **Crear entradas manuales** ("registra 2h de diseño de ayer")
+- **Preparar entradas manuales** ("registra 2h de diseño de ayer"): calcula los datos y te guía por el formulario de Timemator
 - **Generar reportes** por proyecto y período
 
 ## Instalación
@@ -93,13 +93,30 @@ Para controlar los timers, macOS necesita que autorices el acceso de asistencia:
 /timemator today                 → resumen del día
 /timemator week                  → resumen semanal
 /timemator report 14             → reporte de los últimos 14 días
-/timemator add 2h Diseño ayer    → entrada manual
+/timemator add 2h Diseño ayer    → prepara una entrada manual
 ```
 
 También puedes hablar en lenguaje natural:
 - "¿Cuánto tiempo llevo trabajando hoy?"
 - "Para el timer"
 - "Registra una hora de reuniones esta mañana"
+
+## Idiomas · Languages · Langues
+
+Por defecto, todo sigue en español. Para cambiar el idioma de las respuestas, escribe la marca en la primera línea:
+
+| Idioma | Marca | Ejemplo | Estado (2026-12-22) |
+|---|---|---|---|
+| Español | ninguna o `idioma=es` | `/timemator today` | original |
+| English | `idioma=en` | `/timemator idioma=en today` | `borrador-ia` |
+| Français | `idioma=fr` | `/timemator idioma=fr today` | `borrador-ia` |
+
+- **English:** add `idioma=en` to the first line of your message. Machine translation, not human-reviewed.
+- **Français :** ajoute `idioma=fr` à la première ligne de ton message. Traduction automatique, non révisée par une personne.
+
+No se traducen los comandos, los scripts, los menús de Timemator ni los nombres de tus tareas y proyectos. Timemator 3.3.1 solo trae menús en inglés y alemán: con la app en alemán, el control del timer no funciona.
+
+Para añadir un idioma, copia `skills/timemator/references/i18n/en.md`, tradúcelo, añade su código al apartado «Idioma» de `SKILL.md`, a esta tabla y a `IDIOMAS` de `tests/test_repo.py`, y pasa las pruebas. Si cambias los textos en español, revisa las traducciones y actualiza su `fuente-sha256`; la prueba indica el valor esperado.
 
 ## Cómo funciona
 
@@ -118,14 +135,25 @@ timemator/
     ├── SKILL.md                    ← lógica principal
     └── references/
         ├── setup-guide.md          ← configuración y troubleshooting
-        └── data-reading.md         ← scripts Python para leer datos
+        ├── data-reading.md         ← scripts Python para leer datos
+        └── i18n/                   ← textos en inglés y francés
 ```
 
 ## Limitaciones conocidas
 
 - El control de timer requiere que Timemator esté abierto (se abre automáticamente si no lo está)
-- La creación de entradas manuales depende del idioma del sistema operativo para los menús
+- Las entradas manuales no se crean solas: Timemator solo las ofrece en el botón **+** de su ventana, así que el plugin te da los datos y tú las guardas
 - La lectura de datos puede requerir ajustes si Timemator cambia su formato interno
+
+## Desarrollo
+
+Los cambios están en [CHANGELOG.md](CHANGELOG.md) y la forma de comunicar una vulnerabilidad, en [SECURITY.md](SECURITY.md). Las pruebas necesitan Python 3.9 o posterior, sin dependencias, y usan datos ficticios:
+
+```bash
+python3 -B -m unittest discover -s tests
+```
+
+Las secciones «Idiomas» y «Desarrollo» se han elaborado con asistencia de IA; requieren revisión humana.
 
 ---
 

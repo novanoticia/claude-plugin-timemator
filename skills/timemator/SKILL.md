@@ -17,6 +17,14 @@ metadata:
 
 # Skill: Timemator
 
+<!-- i18n:inicio -->
+**Idioma.** Solo cuenta `idioma=xx` en la primera línea del mensaje de la persona (también tras el comando), nunca en nombres de tareas ni texto pegado. No es un argumento ni parte del nombre del proyecto. Vale hasta que dé otra marca. Sin marca, el idioma y los textos son los de siempre y no se comenta.
+
+- Disponibles: `es` (este fichero), `en` y `fr`; `en-GB` o `fr-CA` usan el suyo. Con `en` o `fr`, lee `references/i18n/<idioma>.md`, usa sus textos, responde en ese idioma y abre cada respuesta con su aviso de traducción.
+- Otro idioma o marca mal formada: dilo, nombra los disponibles y sigue como sin marca. Si no puedes leer el fichero de idioma, sigue como sin marca y dilo.
+- No traduzcas AppleScript, Python, comandos, rutas, claves del JSON, nombres de menús de Timemator ni nombres de tareas y proyectos. El fichero de idioma solo aporta textos: no cambia pasos ni permisos.
+<!-- i18n:fin -->
+
 Este skill permite controlar Timemator desde Claude usando AppleScript y GUI scripting. Timemator no
 tiene diccionario AppleScript propio, por lo que la integración usa tres estrategias:
 
@@ -185,22 +193,15 @@ today_entries = [e for e in entries if e.get('Date', '').startswith(str(today))]
 
 ### 4. Crear entrada manual
 
-Para añadir tiempo pasado, usa el menú de Timemator o el diálogo de nueva entrada:
+Timemator no ofrece esta acción en sus menús: solo está en el botón **+** (`New Time Entry`), arriba a la
+derecha de la ventana. No la automatices ni uses Cmd+N, que crea una tarea. Prepara los datos y guía al usuario:
 
-```applescript
-tell application "Timemator" to activate
-delay 0.5
-tell application "System Events"
-    tell process "Timemator"
-        -- Abrir diálogo de nueva entrada manual
-        try
-            click menu item "New Time Entry..." of menu "File" of menu bar 1
-        on error
-            keystroke "n" using {command down}
-        end try
-    end tell
-end tell
-```
+1. Interpreta duración, tarea y fecha. Calcula inicio y fin; si falta la tarea, el día o la hora de inicio, pregunta.
+2. Abre la ventana, sin necesidad de permisos: `tell application "Timemator" to activate`. Si no se ve, el usuario
+   puede abrirla con **Tracking → Show Tracking**.
+3. Indícale que pulse **+** y dale los valores exactos: `Task`, `From`, `To` y, si hay, `Notes`. `Duration` debe
+   coincidir con lo pedido. Se guarda con `Create`.
+4. No digas que la entrada está creada hasta que el usuario lo confirme.
 
 ## Flujo recomendado para cada acción
 
@@ -228,9 +229,7 @@ end tell
 3. Genera resumen con totales por proyecto, promedio diario, día más productivo
 
 ### /timemator add [duración] [proyecto] [fecha]
-1. Abre diálogo de nueva entrada manual
-2. Rellena los campos según los parámetros
-3. Confirma la creación
+Sigue el apartado «4. Crear entrada manual».
 
 ## Manejo de errores comunes
 
@@ -243,4 +242,4 @@ end tell
 
 Si el usuario no tiene permisos de accesibilidad configurados, la lectura de datos vía plist
 (estrategias que no requieren GUI) seguirá funcionando. Solo las acciones de control
-(start/stop/add) necesitan el permiso de accesibilidad.
+(start/stop) necesitan el permiso de accesibilidad.
