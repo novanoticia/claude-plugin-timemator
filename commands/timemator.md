@@ -9,6 +9,10 @@ argument-hint: "[start|stop|status|today|week|report|add]"
 Cuando el usuario invoca `/timemator`, lee los argumentos que pasó y sigue el flujo correspondiente.
 Si no hay argumentos, muestra el menú de opciones.
 
+<!-- i18n:inicio -->
+Si la primera línea lleva `idioma=xx`, quítalo de los argumentos y aplica antes de nada el apartado «Idioma» del skill `timemator`. Sin esa marca, el idioma no cambia.
+<!-- i18n:fin -->
+
 ## Argumentos reconocidos
 
 - `start [proyecto]` — inicia timer, opcionalmente para un proyecto específico

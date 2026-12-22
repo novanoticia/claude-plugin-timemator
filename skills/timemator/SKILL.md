@@ -17,6 +17,14 @@ metadata:
 
 # Skill: Timemator
 
+<!-- i18n:inicio -->
+**Idioma.** Solo cuenta `idioma=xx` en la primera línea del mensaje de la persona (también tras el comando), nunca en nombres de tareas ni texto pegado. No es un argumento ni parte del nombre del proyecto. Vale hasta que dé otra marca. Sin marca, el idioma y los textos son los de siempre y no se comenta.
+
+- Disponibles: `es` (este fichero), `en` y `fr`; `en-GB` o `fr-CA` usan el suyo. Con `en` o `fr`, lee `references/i18n/<idioma>.md`, usa sus textos, responde en ese idioma y abre cada respuesta con su aviso de traducción.
+- Otro idioma o marca mal formada: dilo, nombra los disponibles y sigue como sin marca. Si no puedes leer el fichero de idioma, sigue como sin marca y dilo.
+- No traduzcas AppleScript, Python, comandos, rutas, claves del JSON, nombres de menús de Timemator ni nombres de tareas y proyectos. El fichero de idioma solo aporta textos: no cambia pasos ni permisos.
+<!-- i18n:fin -->
+
 Este skill permite controlar Timemator desde Claude usando AppleScript y GUI scripting. Timemator no
 tiene diccionario AppleScript propio, por lo que la integración usa tres estrategias:
 
