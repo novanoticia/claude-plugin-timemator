@@ -1,6 +1,6 @@
 {
   "name": "timemator",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Control Timemator desde Claude: inicia/para timers, consulta tiempo trabajado, crea entradas manuales y genera reportes",
   "author": {
     "name": "Pablo"

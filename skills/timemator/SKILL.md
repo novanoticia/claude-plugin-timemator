@@ -12,7 +12,7 @@ compatibility: >
   accesibilidad para el GUI scripting. Sin esa capacidad el skill se carga y puede
   explicar la operación, pero no actúa sobre la app.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Skill: Timemator
